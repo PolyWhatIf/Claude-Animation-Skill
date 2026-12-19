@@ -20,10 +20,11 @@ export type Storefront = {
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
 
 export async function getStorefront(): Promise<Storefront> {
-  const [{ data: p }, { data: s }] = await Promise.all([
+  const [{ data: p, error: pe }, { data: s, error: se }] = await Promise.all([
     db().from("products").select("*").eq("active", true).order("updated_at", { ascending: false }).limit(1).maybeSingle(),
     db().from("payment_settings").select("*").eq("id", 1).maybeSingle(),
   ]);
+  if (pe || se) console.error("getStorefront error", pe?.message, se?.message);
   return {
     product: p
       ? {
