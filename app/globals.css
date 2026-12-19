@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ink-950 font-sans text-slate-200 antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(700px 480px at -10% 15%, rgba(255, 77, 94, 0.14), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: #FFD83D; color: #14142a; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-yellow px-7 py-3.5 font-display text-lg font-extrabold text-ink-800 shadow-[0_10px_40px_-8px_rgba(255,216,61,0.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_50px_-8px_rgba(255,216,61,0.75)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600 bg-ink-800/60 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-brand-violet hover:bg-ink-700 disabled:opacity-50;
+  }
+  .card { @apply rounded-3xl border border-ink-600/70 bg-ink-800/70 backdrop-blur; }
+  .input {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/40;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-slate-300; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-800/80 px-3 py-1 text-xs font-semibold text-slate-300; }
+}
+
+.reveal { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; } .d4 { animation-delay: .32s; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes confetti { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(340px) rotate(540deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
